@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love!</title>
+    <style>
+        :root {
+            --bg-color: #0f0c1b;
+            --card-bg: #1d1830;
+            --accent-pink: #ff7597;
+            --accent-gold: #fbc2eb;
+            --text-color: #f3effa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            font-size: 20px;
+            color: var(--accent-pink);
+            opacity: 0.6;
+            animation: float Up 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(15, 12, 27, 0.3), var(--bg-color)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200') center/cover;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #a29bfe;
+            margin-bottom: 30px;
+        }
+
+        .scroll-btn {
+            background: linear-gradient(45deg, var(--accent-pink), #e84393);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .scroll-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Container styling */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--accent-gold);
+        }
+
+        /* Timeline / Memory Lane */
+        .timeline {
+            position: relative;
+            border-left: 2px solid var(--accent-pink);
+            margin-left: 20px;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item::before {
+            content: '❤';
+            position: absolute;
+            left: -42px;
+            top: 2px;
+            background-color: var(--bg-color);
+            color: var(--accent-pink);
+            width: 22px;
+            height: 22px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--accent-pink);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .timeline-content img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* Flip Cards Section */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--card-bg), #2d244c);
+            color: var(--accent-pink);
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 1px solid rgba(255, 117, 151, 0.2);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #e84393, var(--accent-pink));
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Music Section */
+        .music-section {
+            text-align: center;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #6c5ce7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main Welcome Screen -->
+    <header>
+        <h1>Happy Birthday, Beautiful! 🎂</h1>
+        <p>A little digital corner made entirely for you, celebrating us.</p>
+        <a href="#memories" class="scroll-btn">Click to Start the Journey</a>
+    </header>
+
+    <!-- Section 1: Memory Lane Timeline -->
+    <section class="container" id="memories">
+        <h2>Our Beautiful Journey ✨</h2>
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="timeline-date">The Day We Met</div>
+                <div class="timeline-content">
+                    <p>Where it all began. That single hello completely changed my life for the better.</p>
+                    <!-- Replace this URL with a photo of you two -->
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" alt="Memory 1">
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Our First Favorite Memory</div>
+                <div class="timeline-content">
+                    <p>Remember this day? The laughs we shared and the way time just flew by when I was with you.</p>
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600" alt="Memory 2">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr style="border: 0; height: 1px; background: linear-gradient(to right, transparent, var(--accent-pink), transparent); max-width: 800px; margin: 0 auto;">
+
+    <!-- Section 2: Interactive Flip Cards -->
+    <section class="container">
+        <h2>Reasons Why I Love You ❤️</h2>
+        <div class="grid">
+            
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Reason #1</div>
+                    <div class="flip-card-back">Your Smile. It instantly brightens up even my absolute heaviest, most stressful days at the university.</div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Reason #2</div>
+                    <div class="flip-card-back">Your Kindness. The effortless way you care for the people around you makes me incredibly proud to stand by your side.</div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Reason #3</div>
+                    <div class="flip-card-back">Our Inside Jokes. No one else gets my humor quite like you do, and I treasure our random bursts of laughter.</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 3: Music Playlist Box -->
+    <section class="container">
+        <div class="music-section">
+            <h2>Our Birthday Soundtrack 🎵</h2>
+            <p style="margin-bottom: 20px; color: #a29bfe;">Hit play on a track to listen while you browse!</p>
+            
+            <!-- Default Spotify Embed Link (You can swap this with her favorite song link) -->
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/4g2m06GvN6wLV6LI3w8G7m?utm_source=generator&theme=1" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with ❤️ just for you | Forever & Always</p>
+    </footer>
+
+    <!-- JavaScript for Dynamic Background Hearts -->
+    <script>
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            // Randomize position and sizing
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            
+            // Randomize animation speed
+            const duration = Math.random() * 4 + 5; // between 5s and 9s
+            heart.style.animation = `floatUp ${duration}s linear infinite`;
+            
+            container.appendChild(heart);
+            
+            // Remove old elements to keep the DOM light
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Generate a new heart every 400 milliseconds
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
